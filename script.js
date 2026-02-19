@@ -1,71 +1,86 @@
-// f  
-// async js coding
-// foreach map filter indexof find 
+// const fs = require('node:fs');
 
-var arr = [1, 2, 3, 4, 5, 6, 7,]
-arr.forEach(function (val) {
-    console.log(val + "  Hello")
-})
+// fs.appendFile("Hey.txt" , "Rehmat is here Bro",function(err){
+//     if(err){
+//         console.log(err);
+//     }
+//     else{
+//         console.log("File is created successfully");
+//     }
+// })
 
-let arr = [1, 2, 3, 4, 5, 6]
-let ans1 = arr.map(function (val) {
-    return val + 2;
-})
-console.log(ans1);
+// fs.rename('hey.txt', './hello.txt', function (err) {
+//     if (err) {
+//         console.log(err);
+//     } else {
+//         console.log("File is renamed successfully");
+//     }
+// }) 
 
-var arr = [1, 2, 3, 4, 5]
-var ans2 = arr.filter(function (val) {
-    if (val <= 3) {
-        return true;
-    }
-    else return false;
 
-})
-console.log(ans2);
 
-var arr = [1, 2, 3, 4, 5]
-var ans3 = arr.find(function (val) {
-    if (val === 12) return val;
-})
-console.log(ans3);
+// fs.copyFile("hello.txt", "./copy2/hello.txt", function (err) {
+//   if (err) {
+//     console.log(err.message);
+//   } else {
+//     console.log("File is copied successfully");
+//   }
+// });
+// fs.unlink("hello.txt",function(err){
+//     if(err){
+//         console.log(err);
+//     }    else{
+//         console.log("File is deleted successfully");
+//     }
+// })
 
-var obj = {
-    name: "Rehmat Ullah",
-    age: 12,
-}
-Object.freeze(obj);
-obj['name']
-obj.name;
-obj.age = 24;
-console.log(obj);
+// fs.rmdir("./copy",{recursive:true}, function(err){
+//     if(err){
+//         console.log(err);
+//     }    else{
+//         console.log("Directory is deleted successfully");
+//     }
+// })
 
-console.log(obj);
 
-function abc(a, b, c) {
+// try {
+//   const data = fs.readFileSync("hello.txt", "utf8");
+//   console.log(data);
+// } catch (err) {
+//   console.log(err);
+// }
 
-}
+// fs.mkdir("myFolder", (err) => {
+//   if (err) {
+//     console.log(err);
+//   } else {
+//     console.log("Folder created successfully");
+//   }
+// });
 
-function abc() {
-    return 'Hello World';
-}
+// fs.mkdir("myFolder/subFolder", { recursive: true }, (err) => {
+//   if (err) {
+//     console.log(err);
+//   } else {
+//     console.log("Folder created successfully");
+//   }
+// });
 
-var ans = abc();
+const http = require("http");
 
-var blob = fetch('https://jsonplaceholder.typicode.com/todos/1')
-var res = await blob.json()
-console.log(res);
 
-var blob = fetch('https://jsonplaceholder.typicode.com/todos/1')
-blob.then(function (res) {
-    return res.json();
-}).then(function (data) {
-    console.log(data);
-})
+const server = http.createServer((req, res) => {
+//   res.writeHead(200, { "Content-Type": "text/html" });
+//   res.write("<h1>Hello World</h1>");
+  res.end("Hello Rehmat  World");
+}).listen(3000, () => {
+  console.log("Server is running on port 3000");
+});
 
-async function abc() {
-    var blob = await fetch('https://jsonplaceholder.typicode.com/todos/1')
-    var res = await blob.json()
-    console.log(res);
-}
-
-abc();
+//  const server = http.createServer(function(req, res) {
+//   res.writeHead(200, { "Content-Type": "text/html" });
+//   res.write("<h1>Hello World</h1>");
+//   res.end();
+// }).listen(3000, () => {
+//   console.log("Server is running on port 3000");
+// });
